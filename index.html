@@ -159,7 +159,29 @@
 
         // Firebase configuration from global variable
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
-        const firebaseConfig = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}');
+        const firebaseConfig = {
+            // Import the functions you need from the SDKs you need
+            import { initializeApp } from "firebase/app";
+            import { getAnalytics } from "firebase/analytics";
+            // TODO: Add SDKs for Firebase products that you want to use
+            // https://firebase.google.com/docs/web/setup#available-libraries
+
+            // Your web app's Firebase configuration
+            // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+            const firebaseConfig = {
+            apiKey: "AIzaSyBfguDtpnYBM0_n4TI6KyPem47MhDk8MCs",
+            authDomain: "chaterbate-14775.firebaseapp.com",
+            projectId: "chaterbate-14775",
+            storageBucket: "chaterbate-14775.firebasestorage.app",
+            messagingSenderId: "338871976363",
+            appId: "1:338871976363:web:3df444a69e7316057612ee",
+            measurementId: "G-PFY5LSXFWY"
+            };
+
+            // Initialize Firebase
+            const app = initializeApp(firebaseConfig);
+            const analytics = getAnalytics(app);
+                                }
 
         // Initialize Firebase
         const app = initializeApp(firebaseConfig);
